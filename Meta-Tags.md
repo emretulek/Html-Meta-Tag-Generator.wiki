@@ -101,6 +101,26 @@ _Html çıktısı_
 ```
 
 ### Meta Tag Equiv özelliği
+Kullanımı name ve property ile benzerdir.
 > Meta::setEquiv(string $value, string $content)
+
 > Meta::addEquiv(string $value, string $content)
+
 > Meta::getEquivs(string $value = null)
+
+### Link
+> Meta::link(string $href, string $rel, $type = null)
+
+```
+Meta::link("assets/style.css", "stylesheet", "text/css");
+Meta::link("http//cdn.com/bootstrap-4.css", "stylesheet", "text/css");
+
+echo Meta::getLinks('stylesheet');
+//or
+echo Meta::getLinks();
+```
+_Html çıktısı_
+```
+<link href="assets/style.css" rel="stylesheet" type="text/css"/>
+<link href="http//cdn.com/bootstrap-4.css" rel="stylesheet" type="text/css"/>
+```
