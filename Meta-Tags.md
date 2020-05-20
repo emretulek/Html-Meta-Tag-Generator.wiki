@@ -44,7 +44,7 @@ _Html çıktısı_
 
 `<meta name="description" content="Sayfa açıklaması..." property="og:description"/>`
 
-
+***
 
 > Meta::addName(string $name, string $content, string $property = null)
 
@@ -63,10 +63,10 @@ _Html çıktısı_
 <meta name="description" content="Sayfa açıklaması..." property="og:description"/>
 ```
 
-***
+
 
 ### Meta Tag property özelliği
-> setProperty(string $property, string $content, string $name = null)
+> Meta::setProperty(string $property, string $content, string $name = null)
 
 "property" adı girilen meta etiketini oluşturur, daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir.
 ```
@@ -82,7 +82,7 @@ _Html çıktısı_
 
 ***
 
-> addProperty(string $property, string $content, string $name = null)
+> Meta::addProperty(string $property, string $content, string $name = null)
 
 property adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
 Çoklu meta taglerinde işlevseldir
@@ -99,3 +99,8 @@ _Html çıktısı_
 <meta property="og:image" content="http://sitename.com/image.jpg"/>
 <meta property="og:image" content="http://sitename.com/image2.jpg"/>
 ```
+
+### Meta Tag Equiv özelliği
+> Meta::setEquiv(string $value, string $content)
+> Meta::addEquiv(string $value, string $content)
+> Meta::getEquivs(string $value = null)
