@@ -86,6 +86,49 @@ _Html Çıktısı_
 <input type="checkbox" name="checkbox1" value="4"/>
 ```
 
+### Html::radio
+> Html::radio(string $name, string $value = null, $checked = false)
+[Html::checkbox](#Html::checkbox)
+
+### Html::a
+> Html::a(string $href, string $text, string $target = null)
+```
+echo Html::a("http://github.com", "Git hub");
+```
+_Html Çıktısı_
+```
+<a href="http://github.com">Git hub</a>
+```
+
+### Html::img
+> Html::img(string $src, string $alt = "")
+```
+echo Html::img("http://github.com/image.jpg", "Git hub");
+```
+_Html Çıktısı_
+```
+<img alt="Git hub" src="http://github.com/image.jpg"/>
+```
+
+### Html::picture
+> Html::picture(string $src, string $alt, array $datasets = [])
+```
+$dataset = [
+    'min-width:600px' => 'image2.jpg',
+    'min-width:1200px' => 'image3.jpg'
+];
+
+echo Html::picture("http://github.com/image1.jpg", "Git Hub", $dataset);
+
+```
+_Html Çıktısı_
+```
+<picture >
+<source media="(min-width:600px)" srcset="image2.jpg"/>
+<source media="(min-width:1200px)" srcset="image3.jpg"/>
+<img alt="Git Hub" src="http://github.com/image1.jpg"/>
+</picture>
+```
 
 ### Yardımcı Tag methodları:
 ```
