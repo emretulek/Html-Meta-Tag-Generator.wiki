@@ -1,4 +1,4 @@
-Html etikleri oluşturmanıza yardımcı olur. Tag::class sınıfnın tüm methadlarını kullanabilirsiniz.
+Html etikleri oluşturmanıza yardımcı olur. [Tag::class](https://github.com/emretulek/Html-Meta-Tag-Generator/wiki/Tag-Class) sınıfnın tüm methadlarını kullanabilirsiniz.
 
 ### Html::tag
 > Html::tag(string $tagName, string $text = null)
