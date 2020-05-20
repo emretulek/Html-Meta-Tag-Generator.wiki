@@ -31,9 +31,10 @@ _Html çıktısı_
 ### Meta Tag name özelliği
 > Meta::setName(string $name, string $content, string $property = null)
 
-Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir
+Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir.
 ```
 Meta::setName("description", "Sayfa açıklaması...");
+//3. parametre "og:description" şeklinde belirtilirse meta tag için "property" özelliği eklenir
 Meta::setName("description", "Sayfa açıklaması...", "og:description");
 
 //ekran çıktısı için
@@ -60,4 +61,39 @@ _Html çıktısı_
 ```
 <meta name="description" content="Sayfa açıklaması..."/>
 <meta name="description" content="Sayfa açıklaması..." property="og:description"/>
+```
+
+
+### Meta Tag property özelliği
+> setProperty(string $property, string $content, string $name = null)
+
+"property" adı girilen meta etiketini oluşturur, daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir.
+```
+Meta::setProperty("og:image", "http://sitename.com/image.jpg");
+Meta::setProperty("og:image", "http://sitename.com/image2.jpg");
+
+//ekran çıktısı için
+echo Meta::getProperties("og:image");
+```
+_Html çıktısı_
+
+`<meta property="og:image" content="http://sitename.com/image2.jpg"/>`
+
+
+
+> addProperty(string $property, string $content, string $name = null)
+
+Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
+```
+Meta::addProperty("og:image", "http://sitename.com/image.jpg");
+Meta::addProperty("og:image", "http://sitename.com/image2.jpg");
+
+//ekran çıktısı için
+echo Meta::getProperties("og:image");
+```
+_Html çıktısı_
+
+```
+<meta property="og:image" content="http://sitename.com/image.jpg"/>
+<meta property="og:image" content="http://sitename.com/image2.jpg"/>
 ```
