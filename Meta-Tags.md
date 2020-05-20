@@ -2,7 +2,7 @@
 > Meta::title(string $text = null)
 
 Değer girilirse title değiştirilir, boş bırakılırsa title değerini döndürür.
-Değer değiştirmek yerine ekleme yaplılmak istenirse Tags:class append ve prepend methodu kullanılabilir.
+Değer değiştirmek yerine ekleme yaplılmak istenirse [Tag::class](https://github.com/emretulek/Html-Meta-Tag-Generator/wiki/Tag-class) append ve prepend methodu kullanılabilir.
 ```
 //Title oluşturma
 Meta::title("Anasayfa");
