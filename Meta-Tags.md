@@ -2,7 +2,7 @@
 > Meta::title(string $text = null)
 
 Değer girilirse title değiştirilir, boş bırakılırsa title değerini döndürür.
-Değer değiştirmek yerine ekleme yaplılmak istenirse append ve prepend kullanılabilir.
+Değer değiştirmek yerine ekleme yaplılmak istenirse Tags:class append ve prepend methodu kullanılabilir.
 ```
 //Title oluşturma
 Meta::title("Anasayfa");
