@@ -151,3 +151,27 @@ _Html çıktısı_
     });
 </script>
 ```
+
+### Diğer
+> Meta::getAll();
+```
+Meta::title("Anasayfa");
+Meta::setName("description", "Sayfa açıklaması");
+Meta::addProperty("og:image", "http://site.com/image.jpg");
+Meta::link("style.css", "stylesheet");
+Meta::script("jquery.min.js");
+
+echo Meta::getAll();
+```
+_Html çıktısı_
+```
+<title>Anasayfa</title>
+<meta name="description" content="Sayfa açıklaması">
+<meta property="og:image" content="http://site.com/image.jpg">
+<link href="style.css" rel="stylesheet">
+<script src="jquery.min.js"></script>
+```
+
+> Meta::getAllTags();
+
+Tüm meta elementlerini bir dizi içinde döndürür.
