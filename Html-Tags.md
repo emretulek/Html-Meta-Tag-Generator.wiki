@@ -130,6 +130,20 @@ _Html Çıktısı_
 </picture>
 ```
 
+#### Tag::append, Tag::prepend örnek
+
+```
+echo Html::tag("label", "Label Text: ")
+    ->append(Html::checkbox("checkboxname", "checkboxvalue", true));
+
+echo Html::tag("label", " Label Text")
+    ->prepend(Html::checkbox("checkboxname", "checkboxvalue", true));
+```
+```
+<label >Label Text: <input type="checkbox" name="checkboxname" value="checkboxvalue" checked="checked"/></label>
+<label ><input type="checkbox" name="checkboxname" value="checkboxvalue" checked="checked"/> Label Text</label>
+```
+
 ### Yardımcı Tag methodları:
 ```
 Tag::text(string $text = null)
