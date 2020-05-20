@@ -3,7 +3,7 @@
 
 Değer girilirse title değiştirilir, boş bırakılırsa title değerini döndürür.
 Değer değiştirmek yerine ekleme yaplılmak istenirse [Tag::class](https://github.com/emretulek/Html-Meta-Tag-Generator/wiki/Tag-class) append ve prepend methodu kullanılabilir.
-```
+```php
 //Title oluşturma
 Meta::title("Anasayfa");
 echo Meta::title();
@@ -19,7 +19,7 @@ Meta::title()->append(" | Site Adı");
 echo Meta::title();
 ```
 _Html çıktısı_
-```
+```html
 <title>Anasayfa</title>
 <title>Başka bir sayfa</title>
 <title>Başka bir sayfa | Site Adı</title>
@@ -30,7 +30,7 @@ _Html çıktısı_
 > Meta::setName(string $name, string $content, string $property = null)
 
 Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir.
-```
+```php
 Meta::setName("description", "Sayfa açıklaması...");
 //3. parametre "og:description" şeklinde belirtilirse meta tag için "property" özelliği eklenir
 Meta::setName("description", "Sayfa açıklaması...", "og:description");
@@ -39,15 +39,16 @@ Meta::setName("description", "Sayfa açıklaması...", "og:description");
 echo Meta::getNames("description");
 ```
 _Html çıktısı_
-
-`<meta name="description" content="Sayfa açıklaması..." property="og:description"/>`
+```html
+<meta name="description" content="Sayfa açıklaması..." property="og:description"/>
+```
 
 ***
 
 > Meta::addName(string $name, string $content, string $property = null)
 
 Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
-```
+```php
 Meta::addName("description", "Sayfa açıklaması...");
 Meta::addName("description", "Sayfa açıklaması...", "og:description");
 
@@ -56,7 +57,7 @@ echo Meta::getNames("description");
 ```
 _Html çıktısı_
 
-```
+```html
 <meta name="description" content="Sayfa açıklaması..."/>
 <meta name="description" content="Sayfa açıklaması..." property="og:description"/>
 ```
@@ -67,7 +68,7 @@ _Html çıktısı_
 > Meta::setProperty(string $property, string $content, string $name = null)
 
 "property" adı girilen meta etiketini oluşturur, daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir.
-```
+```php
 Meta::setProperty("og:image", "http://sitename.com/image.jpg");
 Meta::setProperty("og:image", "http://sitename.com/image2.jpg");
 
@@ -76,7 +77,9 @@ echo Meta::getProperties("og:image");
 ```
 _Html çıktısı_
 
-`<meta property="og:image" content="http://sitename.com/image2.jpg"/>`
+```html
+<meta property="og:image" content="http://sitename.com/image2.jpg"/>
+````
 
 ***
 
@@ -84,7 +87,7 @@ _Html çıktısı_
 
 property adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
 Çoklu meta taglerinde işlevseldir
-```
+```php
 Meta::addProperty("og:image", "http://sitename.com/image.jpg");
 Meta::addProperty("og:image", "http://sitename.com/image2.jpg");
 
@@ -93,7 +96,7 @@ echo Meta::getProperties("og:image");
 ```
 _Html çıktısı_
 
-```
+```html
 <meta property="og:image" content="http://sitename.com/image.jpg"/>
 <meta property="og:image" content="http://sitename.com/image2.jpg"/>
 ```
@@ -111,7 +114,7 @@ Kullanımı name ve property ile benzerdir.
 
 > getLinks(string $rel = null)
 
-```
+```php
 Meta::link("assets/style.css", "stylesheet", "text/css");
 Meta::link("http//cdn.com/bootstrap-4.css", "stylesheet", "text/css");
 
@@ -120,7 +123,7 @@ echo Meta::getLinks('stylesheet');
 echo Meta::getLinks();
 ```
 _Html çıktısı_
-```
+```html
 <link href="assets/style.css" rel="stylesheet" type="text/css"/>
 <link href="http//cdn.com/bootstrap-4.css" rel="stylesheet" type="text/css"/>
 ```
@@ -130,7 +133,7 @@ _Html çıktısı_
 
 > Meta::getScripts()
 
-```
+```php
 Meta::script("jquery.min.js");
 Meta::script(null, '
     $(document).ready(function(){
@@ -141,7 +144,7 @@ Meta::script(null, '
 echo Meta::getScripts();
 ```
 _Html çıktısı_
-```
+```html
 <script src="jquery.min.js"></script>
 <script >
     $(document).ready(function(){
@@ -152,7 +155,7 @@ _Html çıktısı_
 
 ### Diğer
 > Meta::getAll();
-```
+```php
 Meta::title("Anasayfa");
 Meta::setName("description", "Sayfa açıklaması");
 Meta::addProperty("og:image", "http://site.com/image.jpg");
@@ -162,7 +165,7 @@ Meta::script("jquery.min.js");
 echo Meta::getAll();
 ```
 _Html çıktısı_
-```
+```html
 <title>Anasayfa</title>
 <meta name="description" content="Sayfa açıklaması">
 <meta property="og:image" content="http://site.com/image.jpg">
