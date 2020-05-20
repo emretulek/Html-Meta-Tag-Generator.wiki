@@ -111,6 +111,8 @@ Kullanımı name ve property ile benzerdir.
 ### Link
 > Meta::link(string $href, string $rel, $type = null)
 
+> getLinks(string $rel = null)
+
 ```
 Meta::link("assets/style.css", "stylesheet", "text/css");
 Meta::link("http//cdn.com/bootstrap-4.css", "stylesheet", "text/css");
@@ -123,4 +125,29 @@ _Html çıktısı_
 ```
 <link href="assets/style.css" rel="stylesheet" type="text/css"/>
 <link href="http//cdn.com/bootstrap-4.css" rel="stylesheet" type="text/css"/>
+```
+
+### Script
+> Meta::script(string $src = null, string $script = null, string $type = null)
+
+> Meta::getScripts()
+
+```
+Meta::script("jquery.min.js");
+Meta::script(null, '
+    $(document).ready(function(){
+        alert("hello world");
+    });
+');
+
+echo Meta::getScripts();
+```
+_Html çıktısı_
+```
+<script src="jquery.min.js"></script>
+<script >
+    $(document).ready(function(){
+        alert("hello world");
+    });
+</script>
 ```
