@@ -88,7 +88,7 @@ _Html Çıktısı_
 
 ### Html::radio
 > Html::radio(string $name, string $value = null, $checked = false)
-[Html::checkbox](#Html::checkbox)
+[Html::checkbox](#htmlcheckbox)
 
 ### Html::a
 > Html::a(string $href, string $text, string $target = null)
