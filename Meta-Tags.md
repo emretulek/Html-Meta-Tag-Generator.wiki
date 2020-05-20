@@ -1,5 +1,3 @@
-# Meta Tags
-
 ### Title
 > Meta::title(string $text = null)
 
