@@ -2,6 +2,7 @@
 
 ### Title
 > Meta::title(string $text = null)
+
 Değer girilirse title değiştirilir, boş bırakılırsa title değerini döndürür.
 Değer değiştirmek yerine ekleme yaplılmak istenirse append ve prepend kullanılabilir.
 ```
@@ -29,6 +30,7 @@ _Html çıktısı_
 
 ### Meta Tag name özelliği
 > Meta::setName(string $name, string $content, string $property = null)
+
 Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa üzerine yazar, eski meta tagi silinir
 ```
 Meta::setName("description", "Sayfa açıklaması...");
@@ -44,6 +46,7 @@ _Html çıktısı_
 
 
 > Meta::addName(string $name, string $content, string $property = null)
+
 Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
 ```
 Meta::addName("description", "Sayfa açıklaması...");
