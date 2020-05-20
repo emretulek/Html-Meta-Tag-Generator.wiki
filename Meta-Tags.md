@@ -63,6 +63,7 @@ _Html çıktısı_
 <meta name="description" content="Sayfa açıklaması..." property="og:description"/>
 ```
 
+***
 
 ### Meta Tag property özelliği
 > setProperty(string $property, string $content, string $name = null)
@@ -79,11 +80,12 @@ _Html çıktısı_
 
 `<meta property="og:image" content="http://sitename.com/image2.jpg"/>`
 
-
+***
 
 > addProperty(string $property, string $content, string $name = null)
 
-Adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
+property adı girilen meta etiketini oluşturur daha önce oluşturulmuşsa aynı isimde bir etiket daha oluşturulur.
+Çoklu meta taglerinde işlevseldir
 ```
 Meta::addProperty("og:image", "http://sitename.com/image.jpg");
 Meta::addProperty("og:image", "http://sitename.com/image2.jpg");
